@@ -26,7 +26,7 @@ namespace SİPARİS_TAKİP_KARGO_ÖDEME
 
         private void buttonodeme_Click(object sender, EventArgs e)
         {
-            ODEME frm = new ODEME();
+            ODEME frm= new ODEME();
             frm.Show();
         }
 

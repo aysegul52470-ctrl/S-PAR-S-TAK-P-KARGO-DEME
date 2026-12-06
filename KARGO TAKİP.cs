@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Microsoft.Data.SqlClient;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -18,11 +19,10 @@ namespace SİPARİS_TAKİP_KARGO_ÖDEME
         // Varsayılan constructor
 
         // Ödeme ekranından seçilen kargo firması ile açmak için constructor 
-        public   KARGO_TAKİP()
+        public KARGO_TAKİP()
         {
             InitializeComponent();
-            _kargo = new ArasKargo();
-            _takipNo = "TR" + new Random().Next(100000, 999999);
+            _takipNo = FATURA.TakipNo;
         }
         public KARGO_TAKİP(GonderiSureci secilenKargo, string takipNo)
         {
@@ -34,7 +34,24 @@ namespace SİPARİS_TAKİP_KARGO_ÖDEME
         private void KARGO_TAKİP_Load(object sender, EventArgs e)
         {
             // Kargo firma adını ve temel bilgileri yazdır
-            labelkargofirmasigir.Text = _kargo is ArasKargo ? "Aras Kargo" : "DHL Kargo";
+            if (_kargo == null)
+            {
+                if (FATURA.KargoFirmasi == "DHL Kargo")
+                {
+                    _kargo = new DHLKargo();
+                }
+                else
+                {
+                    _kargo = new ArasKargo();
+                }
+            }
+
+            if (string.IsNullOrEmpty(_takipNo))
+            {
+                _takipNo = FATURA.TakipNo;
+            }
+
+            labelkargofirmasigir.Text = FATURA.KargoFirmasi;
             labeltakipnumarasigir.Text = _takipNo;
             labeltahminiteslimattarihigir.Text = DateTime.Now.AddDays(3).ToString("dd.MM.yyyy");
             labelkargodurumu.Text = "Sipariş Hazırlanıyor";
@@ -44,7 +61,7 @@ namespace SİPARİS_TAKİP_KARGO_ÖDEME
 
         private void buttonkargosorgula_Click(object sender, EventArgs e)
         {
-           
+
             // Polimorfizm: Seçilen kargo sınıfının Gonder() metodu çalışır
             string mesaj = _kargo.Gonder();
 
@@ -75,9 +92,40 @@ namespace SİPARİS_TAKİP_KARGO_ÖDEME
                 progressBar1.Value = 100;
                 dataGridView1.Rows.Add(DateTime.Now.ToString("dd.MM.yyyy HH:mm"), "Teslimat", "Alıcıya teslim edildi.");
                 MessageBox.Show("Kargonuz teslim edilmiştir.");
+
+                buttonkargosorgula.Enabled = false;
+            }
+            // Kargo durumunu veritabanında güncelle
+            string baglantiAdresi = @"Server=.\SQLEXPRESS;Database=TeknoMarketDB;Trusted_Connection=True;TrustServerCertificate=True;";
+
+            using (SqlConnection baglanti = new SqlConnection(baglantiAdresi))
+            {
+                try
+                {
+                    baglanti.Open();
+
+                    string sorgu = @"UPDATE KargoTakip
+                     SET KargoDurumu = @KargoDurumu
+                     WHERE SiparisNo = @SiparisNo
+                     AND TakipNo = @TakipNo";
+
+                    using (SqlCommand komut = new SqlCommand(sorgu, baglanti))
+                    {
+                        komut.Parameters.AddWithValue("@KargoDurumu", labelkargodurumu.Text);
+                        komut.Parameters.AddWithValue("@SiparisNo", FATURA.SiparisNo);
+                        komut.Parameters.AddWithValue("@TakipNo", _takipNo);
+                        komut.ExecuteNonQuery();
+                    }
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Kargo durumu güncellenirken bir hata oluştu: " + ex.Message);
+                }
+
             }
         }
-        
+
+
 
         private void buttonfaturagoruntule_Click(object sender, EventArgs e)
         {
@@ -89,12 +137,7 @@ namespace SİPARİS_TAKİP_KARGO_ÖDEME
         {
             Form1 frm = new Form1();
             frm.Show();
-            this.Close(); this.Close();
-        }
-
-        private void progressBar1_Click(object sender, EventArgs e)
-        {
-
+            this.Close(); 
         }
 
         // FATURA GÖRÜNTÜ

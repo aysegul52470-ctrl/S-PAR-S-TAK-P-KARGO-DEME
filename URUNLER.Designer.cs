@@ -40,29 +40,29 @@
             column3 = new DataGridViewTextBoxColumn();
             Column4 = new DataGridViewTextBoxColumn();
             flowLayoutPanel1 = new FlowLayoutPanel();
+            nudAdet = new NumericUpDown();
             ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
             flowLayoutPanel1.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)nudAdet).BeginInit();
             SuspendLayout();
             // 
             // comboBox1
             // 
             comboBox1.Font = new Font("Segoe UI Semibold", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 162);
             comboBox1.FormattingEnabled = true;
-            comboBox1.Items.AddRange(new object[] { "Beyaz Eşya", "Akıllı Cihazlar", "Aksesuar" });
             comboBox1.Location = new Point(3, 69);
             comboBox1.Margin = new Padding(3, 3, 3, 30);
             comboBox1.Name = "comboBox1";
             comboBox1.Size = new Size(284, 45);
             comboBox1.TabIndex = 0;
             comboBox1.Text = "Kategori Seçin";
-            comboBox1.SelectedIndexChanged += comboBox1_SelectedIndexChanged;
             // 
             // button1
             // 
             button1.BackColor = Color.FromArgb(37, 99, 235);
             button1.Font = new Font("Segoe UI Semibold", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 162);
             button1.ForeColor = SystemColors.ButtonHighlight;
-            button1.Location = new Point(3, 130);
+            button1.Location = new Point(3, 147);
             button1.Margin = new Padding(3, 3, 3, 30);
             button1.Name = "button1";
             button1.Size = new Size(284, 68);
@@ -76,7 +76,7 @@
             button2.BackColor = Color.FromArgb(16, 185, 129);
             button2.Font = new Font("Segoe UI Semibold", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 162);
             button2.ForeColor = SystemColors.ButtonHighlight;
-            button2.Location = new Point(3, 231);
+            button2.Location = new Point(3, 281);
             button2.Margin = new Padding(3, 3, 3, 30);
             button2.Name = "button2";
             button2.Size = new Size(286, 59);
@@ -90,7 +90,7 @@
             button3.BackColor = Color.FromArgb(30, 41, 59);
             button3.Font = new Font("Segoe UI Semibold", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 162);
             button3.ForeColor = SystemColors.ButtonHighlight;
-            button3.Location = new Point(3, 323);
+            button3.Location = new Point(3, 373);
             button3.Margin = new Padding(3, 3, 3, 30);
             button3.Name = "button3";
             button3.Size = new Size(284, 90);
@@ -130,7 +130,6 @@
             dataGridView1.RowHeadersWidth = 51;
             dataGridView1.Size = new Size(554, 703);
             dataGridView1.TabIndex = 3;
-            dataGridView1.CellContentClick += dataGridView1_CellContentClick;
             // 
             // Column1
             // 
@@ -166,6 +165,7 @@
             flowLayoutPanel1.Controls.Add(label1);
             flowLayoutPanel1.Controls.Add(comboBox1);
             flowLayoutPanel1.Controls.Add(button1);
+            flowLayoutPanel1.Controls.Add(nudAdet);
             flowLayoutPanel1.Controls.Add(button2);
             flowLayoutPanel1.Controls.Add(button3);
             flowLayoutPanel1.FlowDirection = FlowDirection.TopDown;
@@ -173,6 +173,15 @@
             flowLayoutPanel1.Name = "flowLayoutPanel1";
             flowLayoutPanel1.Size = new Size(387, 563);
             flowLayoutPanel1.TabIndex = 7;
+            // 
+            // nudAdet
+            // 
+            nudAdet.Location = new Point(3, 248);
+            nudAdet.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
+            nudAdet.Name = "nudAdet";
+            nudAdet.Size = new Size(150, 27);
+            nudAdet.TabIndex = 7;
+            nudAdet.Value = new decimal(new int[] { 1, 0, 0, 0 });
             // 
             // URUNLER
             // 
@@ -188,6 +197,7 @@
             ((System.ComponentModel.ISupportInitialize)dataGridView1).EndInit();
             flowLayoutPanel1.ResumeLayout(false);
             flowLayoutPanel1.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)nudAdet).EndInit();
             ResumeLayout(false);
         }
 
@@ -204,5 +214,6 @@
         private DataGridViewTextBoxColumn column3;
         private DataGridViewTextBoxColumn Column4;
         private FlowLayoutPanel flowLayoutPanel1;
+        private NumericUpDown nudAdet;
     }
 }

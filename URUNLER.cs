@@ -5,6 +5,7 @@ using System.Data;
 using System.Drawing;
 using System.Text;
 using System.Windows.Forms;
+using System.Linq;
 using Microsoft.Data.SqlClient;
 
 namespace SİPARİS_TAKİP_KARGO_ÖDEME
@@ -20,10 +21,7 @@ namespace SİPARİS_TAKİP_KARGO_ÖDEME
             InitializeComponent();
         }
 
-        private void dataGridView1_CellContentClick(object sender, DataGridViewCellEventArgs e)
-        {
-
-        }
+       
 
         private void button3_Click(object sender, EventArgs e)
         {
@@ -51,10 +49,7 @@ namespace SİPARİS_TAKİP_KARGO_ÖDEME
             ListeyiYenile(filtrelenmis);
         }
 
-        private void UrunleriListele(string kategori)
-        {
-
-        }
+      
         private void URUNLER_Load(object sender, EventArgs e)
         {
             comboBox1.Items.Clear();
@@ -68,11 +63,12 @@ namespace SİPARİS_TAKİP_KARGO_ÖDEME
             tumUrunler = new List<Urun>();
 
             string baglantiAdresi = @"Server=.\SQLEXPRESS;Database=TeknoMarketDB;Trusted_Connection=True;TrustServerCertificate=True;";
-
-            using (SqlConnection baglanti = new SqlConnection(baglantiAdresi))
+            try
+            {
+                using (SqlConnection baglanti = new SqlConnection(baglantiAdresi))
             {
                 baglanti.Open();
-                string sorgu = "SELECT Kategori, UrunAdi, Fiyat, StokDurumu FROM Urunler";
+                string sorgu = "SELECT UrunNo, Kategori, UrunAdi, Fiyat, StokDurumu FROM Urunler";
 
                 using (SqlCommand komut = new SqlCommand(sorgu, baglanti))
                 using (SqlDataReader okuyucu = komut.ExecuteReader())
@@ -81,6 +77,7 @@ namespace SİPARİS_TAKİP_KARGO_ÖDEME
                     {
                         tumUrunler.Add(new Urun
                         {
+                            UrunNo = Convert.ToInt32(okuyucu["UrunNo"]),
                             Kategori = okuyucu["Kategori"].ToString(),
                             UrunAdi = okuyucu["UrunAdi"].ToString(),
                             Fiyat = Convert.ToDecimal(okuyucu["Fiyat"]),
@@ -89,7 +86,12 @@ namespace SİPARİS_TAKİP_KARGO_ÖDEME
                     }
                 }
             }
-
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Ürünler yüklenirken bir hata oluştu: " + ex.Message);
+                return;
+            }
             dataGridView1.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dataGridView1.MultiSelect = false;
             dataGridView1.ReadOnly = true;
@@ -115,6 +117,8 @@ namespace SİPARİS_TAKİP_KARGO_ÖDEME
         }
         private void button2_Click(object sender, EventArgs e)
         {
+          
+            // Ürün seçilmiş mi kontrol et
             if (dataGridView1.CurrentRow?.DataBoundItem is not Urun seciliUrun)
             {
                 MessageBox.Show("Lütfen önce sepete eklenecek bir ürün seçin.", "Uyarı",
@@ -122,6 +126,7 @@ namespace SİPARİS_TAKİP_KARGO_ÖDEME
                 return;
             }
 
+            // Ürün stokta mı kontrol et
             if (seciliUrun.StokDurumu.Contains("Yok", StringComparison.OrdinalIgnoreCase))
             {
                 MessageBox.Show("Bu ürün şu an stokta bulunmuyor.", "Stok Bilgisi",
@@ -129,14 +134,50 @@ namespace SİPARİS_TAKİP_KARGO_ÖDEME
                 return;
             }
 
-            SepetYonetimi.Ekle(seciliUrun);
-            MessageBox.Show($"{seciliUrun.UrunAdi} sepete eklendi.", "Başarılı",
-                MessageBoxButtons.OK, MessageBoxIcon.Information);
+            // Seçilen adet
+            int adet = (int)nudAdet.Value;
+
+            // Ürün daha önce sepete eklenmiş mi?
+            var mevcutUrun = SepetYonetimi.Sepet.Find(
+    x => x.Urun.UrunNo == seciliUrun.UrunNo
+);
+            
+
+            int sepettekiAdet = mevcutUrun != null ? mevcutUrun.Adet : 0;
+
+            // Stok miktarını kontrol et
+            if (seciliUrun.StokDurumu.StartsWith("Son "))
+            {
+                string sayi = seciliUrun.StokDurumu
+                    .Replace("Son ", "")
+                    .Replace(" Ürün", "");
+
+                int mevcutStok = Convert.ToInt32(sayi);
+
+                if (sepettekiAdet + adet > mevcutStok)
+                {
+                    MessageBox.Show(
+                        "Yeterli stok bulunmamaktadır.\nMevcut stok: " + mevcutStok,
+                        "Stok Uyarısı",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Warning
+                    );
+                    return;
+                }
+            }
+
+            // Sepete ekle
+            SepetYonetimi.Ekle(seciliUrun, adet);
+
+            MessageBox.Show(
+                $"{seciliUrun.UrunAdi} ({adet} adet) sepete eklendi.",
+                "Başarılı",
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Information
+            );
+        
         }
 
-        private void comboBox1_SelectedIndexChanged(object sender, EventArgs e)
-        {
-
-        }
+        
     }
 }

@@ -32,10 +32,7 @@ namespace SİPARİS_TAKİP_KARGO_ÖDEME
                 );
             }
         }
-        private void SEPETIM_Load(object sender, EventArgs e)
-        {
-            SepetiGoster();
-        }
+        
 
         private void button4_Click(object sender, EventArgs e)
         {
@@ -58,7 +55,7 @@ namespace SİPARİS_TAKİP_KARGO_ÖDEME
             string seciliUrun = "";
             if (dataGridView1.CurrentRow != null)
             {
-                seciliUrun = dataGridView1.CurrentRow.Cells[1].Value?.ToString() ?? "";
+                seciliUrun = dataGridView1.CurrentRow.Cells[0].Value?.ToString() ?? "";
             }
 
             SepetIslem islem = new UrunSilIslem();
@@ -80,10 +77,7 @@ namespace SİPARİS_TAKİP_KARGO_ÖDEME
             this.Close();
         }
 
-        private void panel1_Paint(object sender, PaintEventArgs e)
-        {
-
-        }
+       
 
         private void SEPETİM_Load(object sender, EventArgs e)
         {

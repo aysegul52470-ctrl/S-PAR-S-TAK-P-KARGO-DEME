@@ -16,7 +16,11 @@ namespace SİPARİS_TAKİP_KARGO_ÖDEME
         public decimal Fiyat { get; set; }
         public string StokDurumu { get; set; }
         public int UrunNo { get; set; }
-        
+        public virtual string UrunBilgisi()
+        {
+            return UrunAdi + " - " + Fiyat + " TL";
+        }
+
     }
 
     public class SepetItem
@@ -30,13 +34,20 @@ namespace SİPARİS_TAKİP_KARGO_ÖDEME
     {
         public static List<SepetItem> Sepet { get; } = new List<SepetItem>();
 
+        // Eski kullanımların çalışmaya devam etmesi için
         public static void Ekle(Urun urun)
         {
-            var mevcut = Sepet.Find(x => x.Urun.UrunAdi == urun.UrunAdi);
+            Ekle(urun, 1);
+        }
+
+        // Seçilen adet kadar ürünü sepete ekler
+        public static void Ekle(Urun urun, int adet)
+        {
+            var mevcut = Sepet.Find(x => x.Urun.UrunNo == urun.UrunNo);
             if (mevcut != null)
-                mevcut.Adet++;
+                mevcut.Adet += adet;
             else
-                Sepet.Add(new SepetItem { Urun = urun, Adet = 1 });
+                Sepet.Add(new SepetItem { Urun = urun, Adet = adet });
         }
     }
     // SOYUTLAMA (Dersteki abstract class Kargo mantığı gibi)
@@ -58,7 +69,7 @@ namespace SİPARİS_TAKİP_KARGO_ÖDEME
 
             for (int i = 0; i < SepetYonetimi.Sepet.Count; i++)
             {
-                if (SepetYonetimi.Sepet[i].Urun.UrunAdi == urunAdi)
+                if (SepetYonetimi.Sepet[i].Urun.UrunNo.ToString() == urunAdi)
                 {
                     SepetYonetimi.Sepet.RemoveAt(i);
                     MessageBox.Show("Ürün sepetten silindi");
@@ -92,6 +103,7 @@ namespace SİPARİS_TAKİP_KARGO_ÖDEME
             }
             MessageBox.Show("Toplam Tutar: " + toplam + " TL");
         }
+
     }
 }
 

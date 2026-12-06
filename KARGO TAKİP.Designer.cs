@@ -79,9 +79,8 @@
             labeltahminiteslimattarihigir.AutoSize = true;
             labeltahminiteslimattarihigir.Location = new Point(311, 322);
             labeltahminiteslimattarihigir.Name = "labeltahminiteslimattarihigir";
-            labeltahminiteslimattarihigir.Size = new Size(58, 20);
+            labeltahminiteslimattarihigir.Size = new Size(0, 20);
             labeltahminiteslimattarihigir.TabIndex = 8;
-            labeltahminiteslimattarihigir.Text = "label10";
             // 
             // labeltahminiteslimattarihi
             // 
@@ -98,9 +97,8 @@
             labeltakipnumarasigir.AutoSize = true;
             labeltakipnumarasigir.Location = new Point(311, 252);
             labeltakipnumarasigir.Name = "labeltakipnumarasigir";
-            labeltakipnumarasigir.Size = new Size(50, 20);
+            labeltakipnumarasigir.Size = new Size(0, 20);
             labeltakipnumarasigir.TabIndex = 6;
-            labeltakipnumarasigir.Text = "label8";
             // 
             // labeltakipnumarasi
             // 
@@ -117,9 +115,8 @@
             labelkargofirmasigir.AutoSize = true;
             labelkargofirmasigir.Location = new Point(311, 169);
             labelkargofirmasigir.Name = "labelkargofirmasigir";
-            labelkargofirmasigir.Size = new Size(50, 20);
+            labelkargofirmasigir.Size = new Size(0, 20);
             labelkargofirmasigir.TabIndex = 4;
-            labelkargofirmasigir.Text = "label6";
             // 
             // labelkargofirmasi
             // 
@@ -136,9 +133,8 @@
             labelsiparisnogir.AutoSize = true;
             labelsiparisnogir.Location = new Point(302, 95);
             labelsiparisnogir.Name = "labelsiparisnogir";
-            labelsiparisnogir.Size = new Size(50, 20);
+            labelsiparisnogir.Size = new Size(0, 20);
             labelsiparisnogir.TabIndex = 2;
-            labelsiparisnogir.Text = "label4";
             // 
             // labelsiparisno
             // 
@@ -191,15 +187,15 @@
             progressBar1.Size = new Size(416, 40);
             progressBar1.Style = ProgressBarStyle.Continuous;
             progressBar1.TabIndex = 0;
-            progressBar1.Click += progressBar1_Click;
             // 
             // panel3
             // 
+            panel3.BackColor = Color.White;
             panel3.Controls.Add(dataGridView1);
             panel3.Controls.Add(labekargohareketleri);
             panel3.Location = new Point(29, 449);
             panel3.Name = "panel3";
-            panel3.Size = new Size(821, 376);
+            panel3.Size = new Size(809, 359);
             panel3.TabIndex = 2;
             // 
             // dataGridView1

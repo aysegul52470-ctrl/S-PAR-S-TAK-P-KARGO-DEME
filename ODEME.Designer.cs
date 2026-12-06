@@ -29,15 +29,7 @@
         private void InitializeComponent()
         {
             panel1 = new Panel();
-            textBoxadres = new TextBox();
-            textBoxtelefon = new TextBox();
-            textBoxisimsoyisim = new TextBox();
-            labeladres = new Label();
-            labeltelefon = new Label();
-            labelisimsoyisim = new Label();
-            comboBoxkargofirma = new ComboBox();
-            labelkargofirmasi = new Label();
-            buttonsiparisitamamla = new Button();
+            label1 = new Label();
             comboBoxyil = new ComboBox();
             comboBoxay = new ComboBox();
             textBoxcvv = new TextBox();
@@ -49,7 +41,15 @@
             labelkartisim = new Label();
             labelodemeyontemi = new Label();
             comboBoxodemeyontemi = new ComboBox();
-            label1 = new Label();
+            textBoxadres = new TextBox();
+            textBoxtelefon = new TextBox();
+            textBoxisimsoyisim = new TextBox();
+            labeladres = new Label();
+            labeltelefon = new Label();
+            labelisimsoyisim = new Label();
+            comboBoxkargofirma = new ComboBox();
+            labelkargofirmasi = new Label();
+            buttonsiparisitamamla = new Button();
             panel2 = new Panel();
             label2 = new Label();
             panel1.SuspendLayout();
@@ -75,6 +75,117 @@
             panel1.Name = "panel1";
             panel1.Size = new Size(547, 712);
             panel1.TabIndex = 0;
+            // 
+            // label1
+            // 
+            label1.AutoSize = true;
+            label1.BackColor = Color.MidnightBlue;
+            label1.Font = new Font("Segoe UI Semibold", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 162);
+            label1.ForeColor = SystemColors.ButtonHighlight;
+            label1.Location = new Point(16, 12);
+            label1.Name = "label1";
+            label1.Size = new Size(212, 38);
+            label1.TabIndex = 11;
+            label1.Text = "Ödeme Bilgileri";
+            // 
+            // comboBoxyil
+            // 
+            comboBoxyil.FormattingEnabled = true;
+            comboBoxyil.Location = new Point(238, 557);
+            comboBoxyil.Name = "comboBoxyil";
+            comboBoxyil.Size = new Size(151, 28);
+            comboBoxyil.TabIndex = 10;
+            // 
+            // comboBoxay
+            // 
+            comboBoxay.FormattingEnabled = true;
+            comboBoxay.Location = new Point(50, 557);
+            comboBoxay.Name = "comboBoxay";
+            comboBoxay.Size = new Size(151, 28);
+            comboBoxay.TabIndex = 9;
+            // 
+            // textBoxcvv
+            // 
+            textBoxcvv.Location = new Point(50, 656);
+            textBoxcvv.MaxLength = 3;
+            textBoxcvv.Name = "textBoxcvv";
+            textBoxcvv.Size = new Size(235, 27);
+            textBoxcvv.TabIndex = 8;
+            // 
+            // textBoxkartnumara
+            // 
+            textBoxkartnumara.Location = new Point(50, 431);
+            textBoxkartnumara.MaxLength = 12;
+            textBoxkartnumara.Name = "textBoxkartnumara";
+            textBoxkartnumara.Size = new Size(235, 27);
+            textBoxkartnumara.TabIndex = 7;
+            // 
+            // textBoxkartisim
+            // 
+            textBoxkartisim.Location = new Point(50, 304);
+            textBoxkartisim.Name = "textBoxkartisim";
+            textBoxkartisim.Size = new Size(239, 27);
+            textBoxkartisim.TabIndex = 6;
+            // 
+            // labelcvv
+            // 
+            labelcvv.AutoSize = true;
+            labelcvv.Font = new Font("Segoe UI Semibold", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 162);
+            labelcvv.Location = new Point(50, 603);
+            labelcvv.Name = "labelcvv";
+            labelcvv.Size = new Size(70, 38);
+            labelcvv.TabIndex = 5;
+            labelcvv.Text = "CVV";
+            // 
+            // labelsonkullanmatarihi
+            // 
+            labelsonkullanmatarihi.AutoSize = true;
+            labelsonkullanmatarihi.Font = new Font("Segoe UI Semibold", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 162);
+            labelsonkullanmatarihi.Location = new Point(50, 479);
+            labelsonkullanmatarihi.Name = "labelsonkullanmatarihi";
+            labelsonkullanmatarihi.Size = new Size(266, 38);
+            labelsonkullanmatarihi.TabIndex = 4;
+            labelsonkullanmatarihi.Text = "Son Kullanma Tarihi";
+            // 
+            // labelkartnumara
+            // 
+            labelkartnumara.AutoSize = true;
+            labelkartnumara.Font = new Font("Segoe UI Semibold", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 162);
+            labelkartnumara.Location = new Point(50, 357);
+            labelkartnumara.Name = "labelkartnumara";
+            labelkartnumara.Size = new Size(199, 38);
+            labelkartnumara.TabIndex = 3;
+            labelkartnumara.Text = "Kart Numarası";
+            // 
+            // labelkartisim
+            // 
+            labelkartisim.AutoSize = true;
+            labelkartisim.Font = new Font("Arial Narrow", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            labelkartisim.Location = new Point(50, 236);
+            labelkartisim.Name = "labelkartisim";
+            labelkartisim.Size = new Size(235, 33);
+            labelkartisim.TabIndex = 2;
+            labelkartisim.Text = "Kart Üzerindeki İsim";
+            // 
+            // labelodemeyontemi
+            // 
+            labelodemeyontemi.AutoSize = true;
+            labelodemeyontemi.Font = new Font("Segoe UI Semibold", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 162);
+            labelodemeyontemi.Location = new Point(50, 91);
+            labelodemeyontemi.Name = "labelodemeyontemi";
+            labelodemeyontemi.Size = new Size(316, 38);
+            labelodemeyontemi.TabIndex = 1;
+            labelodemeyontemi.Text = "Ödeme Yöntemi Seçiniz";
+            // 
+            // comboBoxodemeyontemi
+            // 
+            comboBoxodemeyontemi.FormattingEnabled = true;
+            comboBoxodemeyontemi.Items.AddRange(new object[] { "Kartla Ödeme", "Kapıda ödeme" });
+            comboBoxodemeyontemi.Location = new Point(50, 161);
+            comboBoxodemeyontemi.Name = "comboBoxodemeyontemi";
+            comboBoxodemeyontemi.Size = new Size(242, 28);
+            comboBoxodemeyontemi.TabIndex = 0;
+            comboBoxodemeyontemi.SelectedIndexChanged += comboBoxodemeyontemi_SelectedIndexChanged;
             // 
             // textBoxadres
             // 
@@ -159,118 +270,6 @@
             buttonsiparisitamamla.Text = "Siparişi Tamamla";
             buttonsiparisitamamla.UseVisualStyleBackColor = false;
             buttonsiparisitamamla.Click += button1_Click;
-            // 
-            // comboBoxyil
-            // 
-            comboBoxyil.FormattingEnabled = true;
-            comboBoxyil.Location = new Point(238, 557);
-            comboBoxyil.Name = "comboBoxyil";
-            comboBoxyil.Size = new Size(151, 28);
-            comboBoxyil.TabIndex = 10;
-            // 
-            // comboBoxay
-            // 
-            comboBoxay.FormattingEnabled = true;
-            comboBoxay.Location = new Point(50, 557);
-            comboBoxay.Name = "comboBoxay";
-            comboBoxay.Size = new Size(151, 28);
-            comboBoxay.TabIndex = 9;
-            // 
-            // textBoxcvv
-            // 
-            textBoxcvv.Location = new Point(50, 656);
-            textBoxcvv.MaxLength = 3;
-            textBoxcvv.Name = "textBoxcvv";
-            textBoxcvv.Size = new Size(235, 27);
-            textBoxcvv.TabIndex = 8;
-            // 
-            // textBoxkartnumara
-            // 
-            textBoxkartnumara.Location = new Point(50, 431);
-            textBoxkartnumara.MaxLength = 12;
-            textBoxkartnumara.Name = "textBoxkartnumara";
-            textBoxkartnumara.Size = new Size(235, 27);
-            textBoxkartnumara.TabIndex = 7;
-            // 
-            // textBoxkartisim
-            // 
-            textBoxkartisim.Location = new Point(50, 304);
-            textBoxkartisim.Name = "textBoxkartisim";
-            textBoxkartisim.Size = new Size(239, 27);
-            textBoxkartisim.TabIndex = 6;
-            textBoxkartisim.TextChanged += textkartisim_TextChanged;
-            // 
-            // labelcvv
-            // 
-            labelcvv.AutoSize = true;
-            labelcvv.Font = new Font("Segoe UI Semibold", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 162);
-            labelcvv.Location = new Point(50, 603);
-            labelcvv.Name = "labelcvv";
-            labelcvv.Size = new Size(70, 38);
-            labelcvv.TabIndex = 5;
-            labelcvv.Text = "CVV";
-            // 
-            // labelsonkullanmatarihi
-            // 
-            labelsonkullanmatarihi.AutoSize = true;
-            labelsonkullanmatarihi.Font = new Font("Segoe UI Semibold", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 162);
-            labelsonkullanmatarihi.Location = new Point(50, 479);
-            labelsonkullanmatarihi.Name = "labelsonkullanmatarihi";
-            labelsonkullanmatarihi.Size = new Size(266, 38);
-            labelsonkullanmatarihi.TabIndex = 4;
-            labelsonkullanmatarihi.Text = "Son Kullanma Tarihi";
-            // 
-            // labelkartnumara
-            // 
-            labelkartnumara.AutoSize = true;
-            labelkartnumara.Font = new Font("Segoe UI Semibold", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 162);
-            labelkartnumara.Location = new Point(50, 357);
-            labelkartnumara.Name = "labelkartnumara";
-            labelkartnumara.Size = new Size(199, 38);
-            labelkartnumara.TabIndex = 3;
-            labelkartnumara.Text = "Kart Numarası";
-            // 
-            // labelkartisim
-            // 
-            labelkartisim.AutoSize = true;
-            labelkartisim.Font = new Font("Arial Narrow", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            labelkartisim.Location = new Point(50, 236);
-            labelkartisim.Name = "labelkartisim";
-            labelkartisim.Size = new Size(235, 33);
-            labelkartisim.TabIndex = 2;
-            labelkartisim.Text = "Kart Üzerindeki İsim";
-            // 
-            // labelodemeyontemi
-            // 
-            labelodemeyontemi.AutoSize = true;
-            labelodemeyontemi.Font = new Font("Segoe UI Semibold", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 162);
-            labelodemeyontemi.Location = new Point(50, 91);
-            labelodemeyontemi.Name = "labelodemeyontemi";
-            labelodemeyontemi.Size = new Size(316, 38);
-            labelodemeyontemi.TabIndex = 1;
-            labelodemeyontemi.Text = "Ödeme Yöntemi Seçiniz";
-            // 
-            // comboBoxodemeyontemi
-            // 
-            comboBoxodemeyontemi.FormattingEnabled = true;
-            comboBoxodemeyontemi.Items.AddRange(new object[] { "Kartla Ödeme", "Kapıda ödeme" });
-            comboBoxodemeyontemi.Location = new Point(50, 161);
-            comboBoxodemeyontemi.Name = "comboBoxodemeyontemi";
-            comboBoxodemeyontemi.Size = new Size(242, 28);
-            comboBoxodemeyontemi.TabIndex = 0;
-            comboBoxodemeyontemi.SelectedIndexChanged += comboBoxodemeyontemi_SelectedIndexChanged;
-            // 
-            // label1
-            // 
-            label1.AutoSize = true;
-            label1.BackColor = Color.MidnightBlue;
-            label1.Font = new Font("Segoe UI Semibold", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 162);
-            label1.ForeColor = SystemColors.ButtonHighlight;
-            label1.Location = new Point(16, 12);
-            label1.Name = "label1";
-            label1.Size = new Size(212, 38);
-            label1.TabIndex = 11;
-            label1.Text = "Ödeme Bilgileri";
             // 
             // panel2
             // 

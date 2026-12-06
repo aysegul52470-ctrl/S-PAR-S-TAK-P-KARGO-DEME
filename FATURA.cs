@@ -12,54 +12,12 @@ namespace SİPARİS_TAKİP_KARGO_ÖDEME
     public partial class FATURA : Form
     {
         public static string SiparisNo = "";
+        public static string FaturaNo = "";
+        public static string TakipNo = "";
+        public static string KargoFirmasi = "";
         public FATURA()
         {
             InitializeComponent();
-        }
-
-
-        public FATURA(string isim, string telefon, string adres, decimal araToplam, decimal kargoUcreti)
-        {
-            InitializeComponent();
-            // 1. Fatura No ve Tarih
-            Random rnd = new Random();
-            labelfaturanogir.Text = "FTR-" + rnd.Next(100000, 999999).ToString();
-            labeltarihgir.Text = DateTime.Now.ToString("dd.MM.yyyy HH:mm");
-
-            // 2. Müşteri Bilgileri
-            labelisimsoyisimgir.Text = isim;
-            labeltelefongir.Text = telefon;
-            labeladresgir.Text = adres;
-
-            // 3. Fatura Tutarı
-            labelaratoplamgir.Text = araToplam.ToString("C2");
-            labelkargoucretigir.Text = kargoUcreti.ToString("C2");
-            labelgeneltoplamgir.Text = (araToplam + kargoUcreti).ToString("C2");
-
-            // 4. Satın Alınan Ürünler Tablosu (SepetYonetimi.Sepet üzerinden)
-            dataGridView1.Rows.Clear();
-            foreach (SepetItem item in SepetYonetimi.Sepet)
-            {
-                if (item == null || item.Urun == null) continue;
-
-                dataGridView1.Rows.Add(
-                    item.Urun.UrunNo,
-                    item.Urun.UrunAdi,
-                    item.Urun.Fiyat.ToString("C2"),
-                    item.Adet,
-                    item.ToplamTutar.ToString("C2")
-                );
-            }
-        }
-
-        private void panel1_Paint(object sender, PaintEventArgs e)
-        {
-
-        }
-
-        private void panel2_Paint(object sender, PaintEventArgs e)
-        {
-
         }
 
         private void label11_Click(object sender, EventArgs e)
@@ -71,8 +29,11 @@ namespace SİPARİS_TAKİP_KARGO_ÖDEME
         {
 
             // 1. Fatura No ve Tarih
-            SiparisNo = "FTR-" + new Random().Next(100000, 999999);
-            labelfaturanogir.Text = SiparisNo;
+            if (string.IsNullOrEmpty(FaturaNo))
+            {
+                FaturaNo = "FTR-" + new Random().Next(100000, 999999);
+            }
+            labelfaturanogir.Text = FaturaNo;
             // 2. Müşteri Bilgileri (ODEME.cs'den gelen)
             labelisimsoyisimgir.Text = ODEME.MusteriAd;
             labeltelefongir.Text = ODEME.MusteriTel;
@@ -113,11 +74,6 @@ namespace SİPARİS_TAKİP_KARGO_ÖDEME
             KARGO_TAKİP frm = new KARGO_TAKİP();
             frm.Show();
             this.Close();
-        }
-
-        private void panel4_Paint(object sender, PaintEventArgs e)
-        {
-
         }
     }
 }

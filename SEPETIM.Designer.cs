@@ -31,16 +31,16 @@
             DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
             panel1 = new Panel();
             label1 = new Label();
+            button4 = new Button();
+            button3 = new Button();
+            button2 = new Button();
+            button1 = new Button();
             dataGridView1 = new DataGridView();
             Column5 = new DataGridViewTextBoxColumn();
             Column1 = new DataGridViewTextBoxColumn();
             Column2 = new DataGridViewTextBoxColumn();
             Column3 = new DataGridViewTextBoxColumn();
             Column4 = new DataGridViewTextBoxColumn();
-            button4 = new Button();
-            button3 = new Button();
-            button2 = new Button();
-            button1 = new Button();
             panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
             SuspendLayout();
@@ -57,7 +57,6 @@
             panel1.Name = "panel1";
             panel1.Size = new Size(425, 633);
             panel1.TabIndex = 0;
-            panel1.Paint += panel1_Paint;
             // 
             // label1
             // 
@@ -69,6 +68,58 @@
             label1.Size = new Size(182, 54);
             label1.TabIndex = 5;
             label1.Text = "SEPETİM";
+            // 
+            // button4
+            // 
+            button4.BackColor = Color.FromArgb(16, 185, 129);
+            button4.Font = new Font("Segoe UI Semibold", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 162);
+            button4.ForeColor = SystemColors.ButtonHighlight;
+            button4.Location = new Point(3, 478);
+            button4.Name = "button4";
+            button4.Size = new Size(311, 63);
+            button4.TabIndex = 4;
+            button4.Text = "SİPARİŞİ TAMAMLA";
+            button4.UseVisualStyleBackColor = false;
+            button4.Click += button4_Click;
+            // 
+            // button3
+            // 
+            button3.BackColor = Color.FromArgb(100, 116, 139);
+            button3.Font = new Font("Segoe UI Semibold", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 162);
+            button3.ForeColor = SystemColors.ButtonHighlight;
+            button3.Location = new Point(3, 387);
+            button3.Name = "button3";
+            button3.Size = new Size(311, 63);
+            button3.TabIndex = 3;
+            button3.Text = "ALIŞVERİŞE DEVAM ET";
+            button3.UseVisualStyleBackColor = false;
+            button3.Click += button3_Click;
+            // 
+            // button2
+            // 
+            button2.BackColor = Color.FromArgb(249, 115, 22);
+            button2.Font = new Font("Segoe UI Semibold", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 162);
+            button2.ForeColor = SystemColors.ButtonHighlight;
+            button2.Location = new Point(3, 284);
+            button2.Name = "button2";
+            button2.Size = new Size(311, 55);
+            button2.TabIndex = 2;
+            button2.Text = "SEPETİ TEMİZLE";
+            button2.UseVisualStyleBackColor = false;
+            button2.Click += button2_Click;
+            // 
+            // button1
+            // 
+            button1.BackColor = Color.FromArgb(239, 68, 68);
+            button1.Font = new Font("Segoe UI Semibold", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 162);
+            button1.ForeColor = SystemColors.ButtonHighlight;
+            button1.Location = new Point(3, 179);
+            button1.Name = "button1";
+            button1.Size = new Size(311, 60);
+            button1.TabIndex = 1;
+            button1.Text = "ÜRÜNÜ SİL";
+            button1.UseVisualStyleBackColor = false;
+            button1.Click += button1_Click;
             // 
             // dataGridView1
             // 
@@ -124,58 +175,6 @@
             Column4.MinimumWidth = 6;
             Column4.Name = "Column4";
             Column4.Width = 125;
-            // 
-            // button4
-            // 
-            button4.BackColor = Color.FromArgb(16, 185, 129);
-            button4.Font = new Font("Segoe UI Semibold", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 162);
-            button4.ForeColor = SystemColors.ButtonHighlight;
-            button4.Location = new Point(17, 477);
-            button4.Name = "button4";
-            button4.Size = new Size(344, 63);
-            button4.TabIndex = 4;
-            button4.Text = "SİPARİŞİ TAMAMLA";
-            button4.UseVisualStyleBackColor = false;
-            button4.Click += button4_Click;
-            // 
-            // button3
-            // 
-            button3.BackColor = Color.FromArgb(100, 116, 139);
-            button3.Font = new Font("Segoe UI Semibold", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 162);
-            button3.ForeColor = SystemColors.ButtonHighlight;
-            button3.Location = new Point(17, 374);
-            button3.Name = "button3";
-            button3.Size = new Size(344, 63);
-            button3.TabIndex = 3;
-            button3.Text = "ALIŞVERİŞE DEVAM ET";
-            button3.UseVisualStyleBackColor = false;
-            button3.Click += button3_Click;
-            // 
-            // button2
-            // 
-            button2.BackColor = Color.FromArgb(249, 115, 22);
-            button2.Font = new Font("Segoe UI Semibold", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 162);
-            button2.ForeColor = SystemColors.ButtonHighlight;
-            button2.Location = new Point(17, 275);
-            button2.Name = "button2";
-            button2.Size = new Size(344, 63);
-            button2.TabIndex = 2;
-            button2.Text = "SEPETİ TEMİZLE";
-            button2.UseVisualStyleBackColor = false;
-            button2.Click += button2_Click;
-            // 
-            // button1
-            // 
-            button1.BackColor = Color.FromArgb(239, 68, 68);
-            button1.Font = new Font("Segoe UI Semibold", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 162);
-            button1.ForeColor = SystemColors.ButtonHighlight;
-            button1.Location = new Point(17, 170);
-            button1.Name = "button1";
-            button1.Size = new Size(344, 60);
-            button1.TabIndex = 1;
-            button1.Text = "ÜRÜNÜ SİL";
-            button1.UseVisualStyleBackColor = false;
-            button1.Click += button1_Click;
             // 
             // SEPETİM
             // 

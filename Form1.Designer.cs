@@ -134,7 +134,7 @@
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1004, 691);
+            ClientSize = new Size(1015, 708);
             Controls.Add(TEKNOMARKET);
             Name = "Form1";
             Text = "ANA SAYFA";
