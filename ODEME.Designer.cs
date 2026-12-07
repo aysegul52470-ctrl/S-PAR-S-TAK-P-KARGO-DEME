@@ -269,7 +269,7 @@
             buttonsiparisitamamla.TabIndex = 11;
             buttonsiparisitamamla.Text = "Siparişi Tamamla";
             buttonsiparisitamamla.UseVisualStyleBackColor = false;
-            buttonsiparisitamamla.Click += button1_Click;
+            buttonsiparisitamamla.Click += buttonsiparisitamamlaclick;
             // 
             // panel2
             // 
@@ -329,7 +329,6 @@
         private Label labelkartisim;
         private TextBox textBoxkartnumara;
         private TextBox textBoxkartisim;
-        private Button buttonsiparisitamamla;
         private ComboBox comboBoxyil;
         private ComboBox comboBoxay;
         private TextBox textBoxcvv;
@@ -344,5 +343,6 @@
         private Label label1;
         private Panel panel2;
         private Label label2;
+        private Button buttonsiparisitamamla;
     }
 }

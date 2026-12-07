@@ -27,7 +27,62 @@ namespace SİPARİS_TAKİP_KARGO_ÖDEME
             InitializeComponent();
         }
 
-        private void button1_Click(object sender, EventArgs e)
+       
+
+
+        private void ODEME_Load(object sender, EventArgs e)
+        {
+
+
+
+
+            for (int i = 1; i <= 12; i++)
+            {
+                comboBoxay.Items.Add(i.ToString("00"));
+            }
+
+            for (int i = DateTime.Now.Year; i <= DateTime.Now.Year + 10; i++)
+            {
+                comboBoxyil.Items.Add(i.ToString());
+            }
+
+            KartAc();
+        }
+
+
+
+        private void KartAc()
+        {
+            textBoxkartisim.Enabled = true;
+            textBoxkartnumara.Enabled = true;
+            textBoxcvv.Enabled = true;
+
+            comboBoxay.Enabled = true;
+            comboBoxyil.Enabled = true;
+        }
+
+        private void comboBoxodemeyontemi_SelectedIndexChanged(object sender, EventArgs e)
+
+        {
+            bool kartSecili = (comboBoxodemeyontemi.SelectedItem?.ToString() ?? comboBoxodemeyontemi.Text).Trim() == "Kartla Ödeme";
+
+            textBoxkartisim.Enabled = kartSecili;
+            textBoxkartnumara.Enabled = kartSecili;
+            textBoxcvv.Enabled = kartSecili;
+            comboBoxay.Enabled = kartSecili;
+            comboBoxyil.Enabled = kartSecili;
+
+            if (!kartSecili)
+            {
+                textBoxkartisim.Clear();
+                textBoxkartnumara.Clear();
+                textBoxcvv.Clear();
+                comboBoxay.SelectedIndex = -1;
+                comboBoxyil.SelectedIndex = -1;
+            }
+        }
+
+        private void buttonsiparisitamamlaclick(object sender, EventArgs e)
         {
             if (SepetYonetimi.Sepet.Count == 0)
             {
@@ -305,60 +360,9 @@ VALUES
         }
 
 
-        private void ODEME_Load(object sender, EventArgs e)
-        {
-
-
-
-
-            for (int i = 1; i <= 12; i++)
-            {
-                comboBoxay.Items.Add(i.ToString("00"));
-            }
-
-            for (int i = DateTime.Now.Year; i <= DateTime.Now.Year + 10; i++)
-            {
-                comboBoxyil.Items.Add(i.ToString());
-            }
-
-            KartAc();
-        }
-
-
-
-        private void KartAc()
-        {
-            textBoxkartisim.Enabled = true;
-            textBoxkartnumara.Enabled = true;
-            textBoxcvv.Enabled = true;
-
-            comboBoxay.Enabled = true;
-            comboBoxyil.Enabled = true;
-        }
-
-        private void comboBoxodemeyontemi_SelectedIndexChanged(object sender, EventArgs e)
-       
-        {
-            bool kartSecili = (comboBoxodemeyontemi.SelectedItem?.ToString() ?? comboBoxodemeyontemi.Text).Trim() == "Kartla Ödeme";
-
-            textBoxkartisim.Enabled = kartSecili;
-            textBoxkartnumara.Enabled = kartSecili;
-            textBoxcvv.Enabled = kartSecili;
-            comboBoxay.Enabled = kartSecili;
-            comboBoxyil.Enabled = kartSecili;
-
-            if (!kartSecili)
-            {
-                textBoxkartisim.Clear();
-                textBoxkartnumara.Clear();
-                textBoxcvv.Clear();
-                comboBoxay.SelectedIndex = -1;
-                comboBoxyil.SelectedIndex = -1;
-            }
-        }
-
     }
-    }
+
+}
 
     
 

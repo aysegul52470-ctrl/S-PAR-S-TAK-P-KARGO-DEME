@@ -32,9 +32,49 @@ namespace SİPARİS_TAKİP_KARGO_ÖDEME
                 );
             }
         }
+
+
         
 
-        private void button4_Click(object sender, EventArgs e)
+
+
+
+
+
+
+        private void SEPETİM_Load(object sender, EventArgs e)
+        {
+            SepetiGoster();
+        }
+
+        private void buttonurunsil(object sender, EventArgs e)
+        {
+            string seciliUrun = "";
+            if (dataGridView1.CurrentRow != null)
+            {
+                seciliUrun = dataGridView1.CurrentRow.Cells[0].Value?.ToString() ?? "";
+            }
+
+            SepetIslem islem = new UrunSilIslem();
+            islem.Calistir(seciliUrun);
+            SepetiGoster();
+        }
+
+        private void buttonsepettemizle(object sender, EventArgs e)
+        {
+            SepetIslem islem = new SepetTemizleIslem();
+            islem.Calistir("");
+            SepetiGoster();
+        }
+
+        private void buttonalisverisedevam(object sender, EventArgs e)
+        {
+            URUNLER frm = new URUNLER();
+            frm.Show();
+            this.Close();
+        }
+
+        private void buttonsiparisitamamla(object sender, EventArgs e)
         {
             if (SepetYonetimi.Sepet.Count == 0)
             {
@@ -48,40 +88,6 @@ namespace SİPARİS_TAKİP_KARGO_ÖDEME
             ODEME frm = new ODEME();
             frm.Show();
             this.Hide();
-        }
-
-        private void button1_Click(object sender, EventArgs e)
-        {
-            string seciliUrun = "";
-            if (dataGridView1.CurrentRow != null)
-            {
-                seciliUrun = dataGridView1.CurrentRow.Cells[0].Value?.ToString() ?? "";
-            }
-
-            SepetIslem islem = new UrunSilIslem();
-            islem.Calistir(seciliUrun);
-            SepetiGoster();
-        }
-
-        private void button2_Click(object sender, EventArgs e)
-        {
-            SepetIslem islem = new SepetTemizleIslem();
-            islem.Calistir("");
-            SepetiGoster();
-        }
-
-        private void button3_Click(object sender, EventArgs e)
-        {
-            URUNLER frm = new URUNLER();
-            frm.Show();
-            this.Close();
-        }
-
-       
-
-        private void SEPETİM_Load(object sender, EventArgs e)
-        {
-            SepetiGoster();
         }
     }
 }

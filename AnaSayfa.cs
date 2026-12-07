@@ -1,15 +1,10 @@
 namespace SİPARİS_TAKİP_KARGO_ÖDEME
 {
-    public partial class Form1 : Form
+    public partial class AnaSayfa : Form
     {
-        public Form1()
+        public AnaSayfa()
         {
             InitializeComponent();
-        }
-
-        private void TEKNOMARKET_Paint(object sender, PaintEventArgs e)
-        {
-
         }
 
         private void ÜRÜNLER_Click(object sender, EventArgs e)
@@ -40,11 +35,6 @@ namespace SİPARİS_TAKİP_KARGO_ÖDEME
         {
             KARGO_TAKİP frm = new KARGO_TAKİP();
             frm.Show();
-        }
-
-        private void Form1_Load(object sender, EventArgs e)
-        {
-
         }
     }
 }

@@ -21,35 +21,11 @@ namespace SİPARİS_TAKİP_KARGO_ÖDEME
             InitializeComponent();
         }
 
+
+
        
 
-        private void button3_Click(object sender, EventArgs e)
-        {
-            SEPETİM sepetFormu = new SEPETİM();
-            sepetFormu.Show();
 
-            
-        }
-        
-
-        private void button1_Click(object sender, EventArgs e)
-        {
-            string seciliKategori = comboBox1.SelectedItem?.ToString();
-
-            if (string.IsNullOrEmpty(seciliKategori) || seciliKategori == "Tümü")
-            {
-                ListeyiYenile(tumUrunler);
-                return;
-            }
-
-            var filtrelenmis = tumUrunler
-                .Where(u => u.Kategori.Equals(seciliKategori, StringComparison.OrdinalIgnoreCase))
-                .ToList();
-
-            ListeyiYenile(filtrelenmis);
-        }
-
-      
         private void URUNLER_Load(object sender, EventArgs e)
         {
             comboBox1.Items.Clear();
@@ -66,26 +42,26 @@ namespace SİPARİS_TAKİP_KARGO_ÖDEME
             try
             {
                 using (SqlConnection baglanti = new SqlConnection(baglantiAdresi))
-            {
-                baglanti.Open();
-                string sorgu = "SELECT UrunNo, Kategori, UrunAdi, Fiyat, StokDurumu FROM Urunler";
-
-                using (SqlCommand komut = new SqlCommand(sorgu, baglanti))
-                using (SqlDataReader okuyucu = komut.ExecuteReader())
                 {
-                    while (okuyucu.Read())
+                    baglanti.Open();
+                    string sorgu = "SELECT UrunNo, Kategori, UrunAdi, Fiyat, StokDurumu FROM Urunler";
+
+                    using (SqlCommand komut = new SqlCommand(sorgu, baglanti))
+                    using (SqlDataReader okuyucu = komut.ExecuteReader())
                     {
-                        tumUrunler.Add(new Urun
+                        while (okuyucu.Read())
                         {
-                            UrunNo = Convert.ToInt32(okuyucu["UrunNo"]),
-                            Kategori = okuyucu["Kategori"].ToString(),
-                            UrunAdi = okuyucu["UrunAdi"].ToString(),
-                            Fiyat = Convert.ToDecimal(okuyucu["Fiyat"]),
-                            StokDurumu = okuyucu["StokDurumu"].ToString()
-                        });
+                            tumUrunler.Add(new Urun
+                            {
+                                UrunNo = Convert.ToInt32(okuyucu["UrunNo"]),
+                                Kategori = okuyucu["Kategori"].ToString(),
+                                UrunAdi = okuyucu["UrunAdi"].ToString(),
+                                Fiyat = Convert.ToDecimal(okuyucu["Fiyat"]),
+                                StokDurumu = okuyucu["StokDurumu"].ToString()
+                            });
+                        }
                     }
                 }
-            }
             }
             catch (Exception ex)
             {
@@ -115,9 +91,27 @@ namespace SİPARİS_TAKİP_KARGO_ÖDEME
             dataGridView1.DataSource = null;
             dataGridView1.DataSource = liste;
         }
-        private void button2_Click(object sender, EventArgs e)
+
+
+        private void buttonurunara(object sender, EventArgs e)
         {
-          
+            string seciliKategori = comboBox1.SelectedItem?.ToString();
+
+            if (string.IsNullOrEmpty(seciliKategori) || seciliKategori == "Tümü")
+            {
+                ListeyiYenile(tumUrunler);
+                return;
+            }
+
+            var filtrelenmis = tumUrunler
+                .Where(u => u.Kategori.Equals(seciliKategori, StringComparison.OrdinalIgnoreCase))
+                .ToList();
+
+            ListeyiYenile(filtrelenmis);
+        }
+
+        private void buttonsepeteekle(object sender, EventArgs e)
+        {
             // Ürün seçilmiş mi kontrol et
             if (dataGridView1.CurrentRow?.DataBoundItem is not Urun seciliUrun)
             {
@@ -141,7 +135,7 @@ namespace SİPARİS_TAKİP_KARGO_ÖDEME
             var mevcutUrun = SepetYonetimi.Sepet.Find(
     x => x.Urun.UrunNo == seciliUrun.UrunNo
 );
-            
+
 
             int sepettekiAdet = mevcutUrun != null ? mevcutUrun.Adet : 0;
 
@@ -175,9 +169,14 @@ namespace SİPARİS_TAKİP_KARGO_ÖDEME
                 MessageBoxButtons.OK,
                 MessageBoxIcon.Information
             );
-        
+
         }
 
-        
+        private void buttonsepetgoruntule(object sender, EventArgs e)
+        {
+            SEPETİM sepetFormu = new SEPETİM();
+            sepetFormu.Show();
+        }
     }
 }
+

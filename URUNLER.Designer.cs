@@ -69,7 +69,7 @@
             button1.TabIndex = 2;
             button1.Text = "ÜRÜN ARA";
             button1.UseVisualStyleBackColor = false;
-            button1.Click += button1_Click;
+            button1.Click += buttonurunara;
             // 
             // button2
             // 
@@ -83,7 +83,7 @@
             button2.TabIndex = 4;
             button2.Text = "SEPETE EKLE";
             button2.UseVisualStyleBackColor = false;
-            button2.Click += button2_Click;
+            button2.Click += buttonsepeteekle;
             // 
             // button3
             // 
@@ -97,7 +97,7 @@
             button3.TabIndex = 5;
             button3.Text = "SEPETİMİ GÖRÜNTÜLE";
             button3.UseVisualStyleBackColor = false;
-            button3.Click += button3_Click;
+            button3.Click += buttonsepetgoruntule;
             // 
             // label1
             // 

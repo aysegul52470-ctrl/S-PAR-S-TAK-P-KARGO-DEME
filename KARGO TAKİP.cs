@@ -135,7 +135,7 @@ namespace SİPARİS_TAKİP_KARGO_ÖDEME
 
         private void buttonanasayfadon_Click(object sender, EventArgs e)
         {
-            Form1 frm = new Form1();
+            AnaSayfa frm = new AnaSayfa();
             frm.Show();
             this.Close(); 
         }

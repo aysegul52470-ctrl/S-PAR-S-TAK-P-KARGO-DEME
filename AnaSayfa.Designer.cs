@@ -1,6 +1,6 @@
 ﻿namespace SİPARİS_TAKİP_KARGO_ÖDEME
 {
-    partial class Form1
+    partial class AnaSayfa
     {
         /// <summary>
         ///  Required designer variable.
@@ -49,9 +49,8 @@
             TEKNOMARKET.Controls.Add(buttonurunler);
             TEKNOMARKET.Location = new Point(0, 2);
             TEKNOMARKET.Name = "TEKNOMARKET";
-            TEKNOMARKET.Size = new Size(1002, 691);
+            TEKNOMARKET.Size = new Size(1014, 691);
             TEKNOMARKET.TabIndex = 0;
-            TEKNOMARKET.Paint += TEKNOMARKET_Paint;
             // 
             // label1
             // 
@@ -138,7 +137,6 @@
             Controls.Add(TEKNOMARKET);
             Name = "Form1";
             Text = "ANA SAYFA";
-            Load += Form1_Load;
             TEKNOMARKET.ResumeLayout(false);
             TEKNOMARKET.PerformLayout();
             ResumeLayout(false);
