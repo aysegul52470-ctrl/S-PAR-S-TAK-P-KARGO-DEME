@@ -1,4 +1,4 @@
-namespace SİPARİS_TAKİP_KARGO_ÖDEME
+namespace SIPARIS_TAKIP_KARGO_ODEME
 {
     internal static class Program
     {

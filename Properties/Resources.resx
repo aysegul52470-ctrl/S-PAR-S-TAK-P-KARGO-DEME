@@ -118,28 +118,70 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <assembly alias="System.Windows.Forms" name="System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
-  <data name="ara" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\ara.jpg;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="devamet" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\devamet.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="sepete ekle1" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\sepete ekle1.jpg;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="beyaz" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\beyaz.jpeg;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="sepete ekle" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\sepete ekle.jpg;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="aksesuar" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\aksesuar.jpeg;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="ürünü sil" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\ürünü sil.jpg;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="tamamla" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\tamamla.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="tekno" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\tekno.jpeg;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="devamet" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\devamet.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="takip" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\takip.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="sayfa" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\sayfa.jpeg;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="kargo" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\kargo.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="teslim" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\teslim.jpeg;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="fatura" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\fatura.jpg;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="sepete ekle" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\sepete ekle.jpg;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="kargotakip" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\kargotakip.jpg;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="esya" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\esya.jpeg;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="ürünü sil1" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\ürünü sil1.jpg;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="takip" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\takip.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="tamamla" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\tamamla.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="sepetitemizle" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\sepetitemizle.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="laptop" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\laptop.jpeg;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="sepete ekle1" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\sepete ekle1.jpg;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="ara" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\ara.jpg;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="tel" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\tel.jpeg;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="kulaklık" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\kulaklık.jpeg;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="tele" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\tele.jpeg;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
 </root>

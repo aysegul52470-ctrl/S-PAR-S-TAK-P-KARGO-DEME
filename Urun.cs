@@ -4,7 +4,7 @@ using System.Text;
 using System.Linq;
 using System.Windows.Forms;
 
-namespace SİPARİS_TAKİP_KARGO_ÖDEME
+namespace SIPARIS_TAKIP_KARGO_ODEME
 {
    public class Urun
     {
@@ -34,13 +34,13 @@ namespace SİPARİS_TAKİP_KARGO_ÖDEME
     {
         public static List<SepetItem> Sepet { get; } = new List<SepetItem>();
 
-        // Eski kullanımların çalışmaya devam etmesi için
+        
         public static void Ekle(Urun urun)
         {
             Ekle(urun, 1);
         }
 
-        // Seçilen adet kadar ürünü sepete ekler
+       
         public static void Ekle(Urun urun, int adet)
         {
             var mevcut = Sepet.Find(x => x.Urun.UrunNo == urun.UrunNo);
@@ -50,18 +50,18 @@ namespace SİPARİS_TAKİP_KARGO_ÖDEME
                 Sepet.Add(new SepetItem { Urun = urun, Adet = adet });
         }
     }
-    // SOYUTLAMA (Dersteki abstract class Kargo mantığı gibi)
+    
     abstract class SepetIslem
     {
-        public abstract void Calistir(string urunAdi);
+        public abstract void Calistir(string urunNo);
     }
 
-    // KALITIM + POLİMORFİZM: Ürünü Sil
+   
     class UrunSilIslem : SepetIslem
     {
-        public override void Calistir(string urunAdi)
+        public override void Calistir(string urunNo)
         {
-            if (urunAdi == "")
+            if (urunNo == "")
             {
                 MessageBox.Show("Lütfen silinecek ürünü seçin");
                 return;
@@ -69,7 +69,7 @@ namespace SİPARİS_TAKİP_KARGO_ÖDEME
 
             for (int i = 0; i < SepetYonetimi.Sepet.Count; i++)
             {
-                if (SepetYonetimi.Sepet[i].Urun.UrunNo.ToString() == urunAdi)
+                if (SepetYonetimi.Sepet[i].Urun.UrunNo.ToString() == urunNo)
                 {
                     SepetYonetimi.Sepet.RemoveAt(i);
                     MessageBox.Show("Ürün sepetten silindi");
@@ -79,22 +79,21 @@ namespace SİPARİS_TAKİP_KARGO_ÖDEME
         }
     }
 
-    // KALITIM + POLİMORFİZM: Sepeti Temizle
     class SepetTemizleIslem : SepetIslem
     {
-        public override void Calistir(string urunAdi)
+        public override void Calistir(string urunNo)
         {
             SepetYonetimi.Sepet.Clear();
             MessageBox.Show("Sepet temizlendi");
         }
     }
 
-    // KALITIM + POLİMORFİZM: Siparişi Tamamla
+    
     class SiparisTamamlaIslem : SepetIslem
     {
         public decimal toplam = 0;
 
-        public override void Calistir(string urunAdi)
+        public override void Calistir(string urunNo)
         {
             toplam = 0;
             foreach (SepetItem item in SepetYonetimi.Sepet)

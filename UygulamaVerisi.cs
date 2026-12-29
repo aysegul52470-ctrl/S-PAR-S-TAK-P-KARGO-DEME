@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace SİPARİS_TAKİP_KARGO_ÖDEME
+namespace SIPARIS_TAKIP_KARGO_ODEME
 {
     internal class UygulamaVerisi
     {

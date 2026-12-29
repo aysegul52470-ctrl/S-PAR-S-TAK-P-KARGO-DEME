@@ -1,4 +1,4 @@
-﻿namespace SİPARİS_TAKİP_KARGO_ÖDEME
+﻿namespace SIPARIS_TAKIP_KARGO_ODEME
 {
     partial class FATURA
     {
@@ -28,8 +28,8 @@
         /// </summary>
         private void InitializeComponent()
         {
-            DataGridViewCellStyle dataGridViewCellStyle5 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle6 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle4 = new DataGridViewCellStyle();
             panel1 = new Panel();
             labeltarihgir = new Label();
             labelfaturanogir = new Label();
@@ -61,6 +61,8 @@
             labelaratoplam = new Label();
             labelfaturatutarı = new Label();
             buttonkargo = new Button();
+            label1 = new Label();
+            label2 = new Label();
             panel1.SuspendLayout();
             panel2.SuspendLayout();
             panel3.SuspendLayout();
@@ -76,7 +78,7 @@
             panel1.Controls.Add(labelfatura);
             panel1.Controls.Add(labelTarih);
             panel1.Controls.Add(labelfaturano);
-            panel1.Location = new Point(12, 43);
+            panel1.Location = new Point(1073, 3);
             panel1.Name = "panel1";
             panel1.Size = new Size(483, 203);
             panel1.TabIndex = 0;
@@ -139,9 +141,9 @@
             panel2.Controls.Add(labelisimsoyisim);
             panel2.Controls.Add(label4);
             panel2.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 162);
-            panel2.Location = new Point(880, 43);
+            panel2.Location = new Point(26, 162);
             panel2.Name = "panel2";
-            panel2.Size = new Size(469, 246);
+            panel2.Size = new Size(501, 203);
             panel2.TabIndex = 1;
             // 
             // labeladresgir
@@ -223,9 +225,9 @@
             panel3.BackColor = Color.White;
             panel3.Controls.Add(dataGridView1);
             panel3.Controls.Add(labelsatınalinanurunler);
-            panel3.Location = new Point(24, 295);
+            panel3.Location = new Point(26, 401);
             panel3.Name = "panel3";
-            panel3.Size = new Size(924, 522);
+            panel3.Size = new Size(915, 399);
             panel3.TabIndex = 2;
             // 
             // dataGridView1
@@ -234,27 +236,27 @@
             dataGridView1.BackgroundColor = Color.White;
             dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dataGridView1.Columns.AddRange(new DataGridViewColumn[] { Column1, Column2, Column3, Column4, Column5 });
-            dataGridViewCellStyle5.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle5.BackColor = Color.MidnightBlue;
-            dataGridViewCellStyle5.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 162);
-            dataGridViewCellStyle5.ForeColor = SystemColors.ButtonHighlight;
-            dataGridViewCellStyle5.SelectionBackColor = Color.SteelBlue;
-            dataGridViewCellStyle5.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle5.WrapMode = DataGridViewTriState.False;
-            dataGridView1.DefaultCellStyle = dataGridViewCellStyle5;
+            dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle3.BackColor = Color.MidnightBlue;
+            dataGridViewCellStyle3.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 162);
+            dataGridViewCellStyle3.ForeColor = SystemColors.ButtonHighlight;
+            dataGridViewCellStyle3.SelectionBackColor = Color.SteelBlue;
+            dataGridViewCellStyle3.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle3.WrapMode = DataGridViewTriState.False;
+            dataGridView1.DefaultCellStyle = dataGridViewCellStyle3;
             dataGridView1.EnableHeadersVisualStyles = false;
             dataGridView1.Location = new Point(11, 60);
             dataGridView1.Name = "dataGridView1";
-            dataGridViewCellStyle6.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle6.BackColor = SystemColors.ButtonHighlight;
-            dataGridViewCellStyle6.Font = new Font("Segoe UI", 12F);
-            dataGridViewCellStyle6.ForeColor = Color.MidnightBlue;
-            dataGridViewCellStyle6.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle6.SelectionForeColor = SystemColors.ButtonHighlight;
-            dataGridViewCellStyle6.WrapMode = DataGridViewTriState.True;
-            dataGridView1.RowHeadersDefaultCellStyle = dataGridViewCellStyle6;
+            dataGridViewCellStyle4.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle4.BackColor = SystemColors.ButtonHighlight;
+            dataGridViewCellStyle4.Font = new Font("Segoe UI", 12F);
+            dataGridViewCellStyle4.ForeColor = Color.MidnightBlue;
+            dataGridViewCellStyle4.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle4.SelectionForeColor = SystemColors.ButtonHighlight;
+            dataGridViewCellStyle4.WrapMode = DataGridViewTriState.True;
+            dataGridView1.RowHeadersDefaultCellStyle = dataGridViewCellStyle4;
             dataGridView1.RowHeadersWidth = 51;
-            dataGridView1.Size = new Size(886, 455);
+            dataGridView1.Size = new Size(883, 281);
             dataGridView1.TabIndex = 1;
             // 
             // Column1
@@ -374,7 +376,7 @@
             buttonkargo.BackColor = Color.FromArgb(37, 99, 235);
             buttonkargo.Font = new Font("Segoe UI Semibold", 16F, FontStyle.Bold);
             buttonkargo.ForeColor = Color.White;
-            buttonkargo.Location = new Point(1001, 700);
+            buttonkargo.Location = new Point(1027, 697);
             buttonkargo.Name = "buttonkargo";
             buttonkargo.Size = new Size(491, 67);
             buttonkargo.TabIndex = 4;
@@ -382,12 +384,36 @@
             buttonkargo.UseVisualStyleBackColor = false;
             buttonkargo.Click += buttonkargo_Click;
             // 
+            // label1
+            // 
+            label1.AutoSize = true;
+            label1.Font = new Font("Segoe UI Semibold", 28.2F, FontStyle.Bold, GraphicsUnit.Point, 162);
+            label1.ForeColor = Color.MidnightBlue;
+            label1.Location = new Point(78, 23);
+            label1.Name = "label1";
+            label1.Size = new Size(374, 62);
+            label1.TabIndex = 5;
+            label1.Text = "TEKNO MARKET";
+            // 
+            // label2
+            // 
+            label2.AutoSize = true;
+            label2.Font = new Font("Segoe UI Semibold", 19.8000011F, FontStyle.Bold, GraphicsUnit.Point, 162);
+            label2.ForeColor = Color.MidnightBlue;
+            label2.Location = new Point(37, 85);
+            label2.Name = "label2";
+            label2.Size = new Size(468, 46);
+            label2.TabIndex = 6;
+            label2.Text = "Teknolojinin En Doğru Adresi";
+            // 
             // FATURA
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.WhiteSmoke;
             ClientSize = new Size(1568, 829);
+            Controls.Add(label2);
+            Controls.Add(label1);
             Controls.Add(buttonkargo);
             Controls.Add(panel4);
             Controls.Add(panel3);
@@ -406,6 +432,7 @@
             panel4.ResumeLayout(false);
             panel4.PerformLayout();
             ResumeLayout(false);
+            PerformLayout();
         }
 
         #endregion
@@ -441,5 +468,7 @@
         private Label labeltarihgir;
         private Label labelfaturanogir;
         private Button buttonkargo;
+        private Label label1;
+        private Label label2;
     }
 }

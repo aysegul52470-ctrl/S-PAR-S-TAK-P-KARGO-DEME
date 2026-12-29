@@ -8,7 +8,7 @@ using System.Windows.Forms;
 using System.Linq;
 using Microsoft.Data.SqlClient;
 
-namespace SİPARİS_TAKİP_KARGO_ÖDEME
+namespace SIPARIS_TAKIP_KARGO_ODEME
 {
     public partial class URUNLER : Form
     {
@@ -35,7 +35,7 @@ namespace SİPARİS_TAKİP_KARGO_ÖDEME
             comboBox1.Items.Add("Aksesuar");
             comboBox1.SelectedIndex = 0;
 
-            // Örnek ürün listesi (İleride veritabanı veya dosyadan çekebilirsin)
+            
             tumUrunler = new List<Urun>();
 
             string baglantiAdresi = @"Server=.\SQLEXPRESS;Database=TeknoMarketDB;Trusted_Connection=True;TrustServerCertificate=True;";
@@ -73,8 +73,7 @@ namespace SİPARİS_TAKİP_KARGO_ÖDEME
             dataGridView1.ReadOnly = true;
             dataGridView1.AutoGenerateColumns = false;
 
-            // Mevcut sütunları model özellikleriyle eşleştirme
-            // Tasarımdaki sütun sırasına göre Index veya Name kullanabilirsin
+           
             if (dataGridView1.Columns.Count >= 4)
             {
                 dataGridView1.Columns[0].DataPropertyName = nameof(Urun.Kategori);
@@ -112,7 +111,7 @@ namespace SİPARİS_TAKİP_KARGO_ÖDEME
 
         private void buttonsepeteekle(object sender, EventArgs e)
         {
-            // Ürün seçilmiş mi kontrol et
+           
             if (dataGridView1.CurrentRow?.DataBoundItem is not Urun seciliUrun)
             {
                 MessageBox.Show("Lütfen önce sepete eklenecek bir ürün seçin.", "Uyarı",
@@ -120,7 +119,7 @@ namespace SİPARİS_TAKİP_KARGO_ÖDEME
                 return;
             }
 
-            // Ürün stokta mı kontrol et
+            
             if (seciliUrun.StokDurumu.Contains("Yok", StringComparison.OrdinalIgnoreCase))
             {
                 MessageBox.Show("Bu ürün şu an stokta bulunmuyor.", "Stok Bilgisi",
@@ -128,10 +127,10 @@ namespace SİPARİS_TAKİP_KARGO_ÖDEME
                 return;
             }
 
-            // Seçilen adet
+           
             int adet = (int)nudAdet.Value;
 
-            // Ürün daha önce sepete eklenmiş mi?
+            
             var mevcutUrun = SepetYonetimi.Sepet.Find(
     x => x.Urun.UrunNo == seciliUrun.UrunNo
 );
@@ -139,7 +138,7 @@ namespace SİPARİS_TAKİP_KARGO_ÖDEME
 
             int sepettekiAdet = mevcutUrun != null ? mevcutUrun.Adet : 0;
 
-            // Stok miktarını kontrol et
+            
             if (seciliUrun.StokDurumu.StartsWith("Son "))
             {
                 string sayi = seciliUrun.StokDurumu
@@ -160,7 +159,7 @@ namespace SİPARİS_TAKİP_KARGO_ÖDEME
                 }
             }
 
-            // Sepete ekle
+           
             SepetYonetimi.Ekle(seciliUrun, adet);
 
             MessageBox.Show(

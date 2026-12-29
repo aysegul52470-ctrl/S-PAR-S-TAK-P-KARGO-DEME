@@ -1,4 +1,4 @@
-namespace SİPARİS_TAKİP_KARGO_ÖDEME
+namespace SIPARIS_TAKIP_KARGO_ODEME
 {
     public partial class AnaSayfa : Form
     {
@@ -9,8 +9,8 @@ namespace SİPARİS_TAKİP_KARGO_ÖDEME
 
         private void ÜRÜNLER_Click(object sender, EventArgs e)
         {
-            URUNLER frm = new URUNLER();
-            frm.Show();
+            URUNLER frmurun = new URUNLER();
+            frmurun.Show();
         }
 
         private void button2_Click(object sender, EventArgs e)
@@ -21,20 +21,25 @@ namespace SİPARİS_TAKİP_KARGO_ÖDEME
 
         private void buttonodeme_Click(object sender, EventArgs e)
         {
-            ODEME frm= new ODEME();
-            frm.Show();
+            ODEME frmodeme = new ODEME();
+            frmodeme.Show();
         }
 
         private void buttonsıparıslerım_Click(object sender, EventArgs e)
         {
-            FATURA ftr = new FATURA();
-            ftr.Show();
+            FATURA frmfatura = new FATURA();
+            frmfatura.Show();
         }
 
         private void buttonkargotakıp_Click(object sender, EventArgs e)
         {
-            KARGO_TAKİP frm = new KARGO_TAKİP();
-            frm.Show();
+            KARGO_TAKİP frmkargo = new KARGO_TAKİP();
+            frmkargo.Show();
+        }
+
+        private void pictureBox3_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }

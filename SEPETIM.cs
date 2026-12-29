@@ -6,7 +6,7 @@ using System.Drawing;
 using System.Text;
 using System.Windows.Forms;
 
-namespace SİPARİS_TAKİP_KARGO_ÖDEME
+namespace SIPARIS_TAKIP_KARGO_ODEME
 {
     public partial class SEPETİM : Form
     {
@@ -34,15 +34,7 @@ namespace SİPARİS_TAKİP_KARGO_ÖDEME
         }
 
 
-        
-
-
-
-
-
-
-
-        private void SEPETİM_Load(object sender, EventArgs e)
+          private void SEPETİM_Load(object sender, EventArgs e)
         {
             SepetiGoster();
         }

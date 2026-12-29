@@ -8,7 +8,7 @@ using System.Reflection.Emit;
 using System.Text;
 using System.Windows.Forms;
 
-namespace SİPARİS_TAKİP_KARGO_ÖDEME
+namespace SIPARIS_TAKIP_KARGO_ODEME
 {
     public partial class KARGO_TAKİP : Form
     {
@@ -16,9 +16,7 @@ namespace SİPARİS_TAKİP_KARGO_ÖDEME
         private string _takipNo;
         private int _asama = 0;
 
-        // Varsayılan constructor
-
-        // Ödeme ekranından seçilen kargo firması ile açmak için constructor 
+         
         public KARGO_TAKİP()
         {
             InitializeComponent();
@@ -33,7 +31,7 @@ namespace SİPARİS_TAKİP_KARGO_ÖDEME
 
         private void KARGO_TAKİP_Load(object sender, EventArgs e)
         {
-            // Kargo firma adını ve temel bilgileri yazdır
+            
             if (_kargo == null)
             {
                 if (FATURA.KargoFirmasi == "DHL Kargo")
@@ -62,7 +60,7 @@ namespace SİPARİS_TAKİP_KARGO_ÖDEME
         private void buttonkargosorgula_Click(object sender, EventArgs e)
         {
 
-            // Polimorfizm: Seçilen kargo sınıfının Gonder() metodu çalışır
+            
             string mesaj = _kargo.Gonder();
 
             if (_asama == 0)
@@ -95,7 +93,7 @@ namespace SİPARİS_TAKİP_KARGO_ÖDEME
 
                 buttonkargosorgula.Enabled = false;
             }
-            // Kargo durumunu veritabanında güncelle
+            
             string baglantiAdresi = @"Server=.\SQLEXPRESS;Database=TeknoMarketDB;Trusted_Connection=True;TrustServerCertificate=True;";
 
             using (SqlConnection baglanti = new SqlConnection(baglantiAdresi))
@@ -140,7 +138,6 @@ namespace SİPARİS_TAKİP_KARGO_ÖDEME
             this.Close(); 
         }
 
-        // FATURA GÖRÜNTÜ
     }
 }
 

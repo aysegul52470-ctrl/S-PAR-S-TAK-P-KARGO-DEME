@@ -1,4 +1,4 @@
-﻿namespace SİPARİS_TAKİP_KARGO_ÖDEME
+﻿namespace SIPARIS_TAKIP_KARGO_ODEME
 {
     partial class KARGO_TAKİP
     {
@@ -28,7 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
-            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
             panel1 = new Panel();
             labeltahminiteslimattarihigir = new Label();
             labeltahminiteslimattarihi = new Label();
@@ -40,6 +40,7 @@
             labelsiparisno = new Label();
             labelkargobilgileri = new Label();
             panel2 = new Panel();
+            pictureBox1 = new PictureBox();
             labelkargodurumu = new Label();
             progressBar1 = new ProgressBar();
             panel3 = new Panel();
@@ -51,8 +52,10 @@
             buttonkargosorgula = new Button();
             buttonanasayfadon = new Button();
             buttonfaturagoruntule = new Button();
+            label1 = new Label();
             panel1.SuspendLayout();
             panel2.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             panel3.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
             SuspendLayout();
@@ -122,7 +125,7 @@
             // 
             labelkargofirmasi.AutoSize = true;
             labelkargofirmasi.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 162);
-            labelkargofirmasi.Location = new Point(44, 182);
+            labelkargofirmasi.Location = new Point(44, 189);
             labelkargofirmasi.Name = "labelkargofirmasi";
             labelkargofirmasi.Size = new Size(140, 28);
             labelkargofirmasi.TabIndex = 3;
@@ -160,6 +163,8 @@
             // panel2
             // 
             panel2.BackColor = Color.White;
+            panel2.Controls.Add(label1);
+            panel2.Controls.Add(pictureBox1);
             panel2.Controls.Add(labelkargodurumu);
             panel2.Controls.Add(progressBar1);
             panel2.Location = new Point(637, 27);
@@ -167,22 +172,31 @@
             panel2.Size = new Size(548, 395);
             panel2.TabIndex = 1;
             // 
+            // pictureBox1
+            // 
+            pictureBox1.Image = Properties.Resources.kargotakip;
+            pictureBox1.Location = new Point(15, 95);
+            pictureBox1.Name = "pictureBox1";
+            pictureBox1.Size = new Size(144, 68);
+            pictureBox1.SizeMode = PictureBoxSizeMode.StretchImage;
+            pictureBox1.TabIndex = 2;
+            pictureBox1.TabStop = false;
+            // 
             // labelkargodurumu
             // 
             labelkargodurumu.AutoSize = true;
             labelkargodurumu.Font = new Font("Segoe UI Semibold", 16F, FontStyle.Bold);
             labelkargodurumu.ForeColor = Color.MidnightBlue;
-            labelkargodurumu.Location = new Point(15, 9);
+            labelkargodurumu.Location = new Point(233, 95);
             labelkargodurumu.Name = "labelkargodurumu";
-            labelkargodurumu.Size = new Size(198, 37);
+            labelkargodurumu.Size = new Size(0, 37);
             labelkargodurumu.TabIndex = 1;
-            labelkargodurumu.Text = "Kargo Durumu";
             // 
             // progressBar1
             // 
             progressBar1.BackColor = Color.FromArgb(219, 234, 254);
             progressBar1.ForeColor = Color.FromArgb(30, 64, 175);
-            progressBar1.Location = new Point(66, 83);
+            progressBar1.Location = new Point(110, 169);
             progressBar1.Name = "progressBar1";
             progressBar1.Size = new Size(416, 40);
             progressBar1.Style = ProgressBarStyle.Continuous;
@@ -204,14 +218,14 @@
             dataGridView1.BackgroundColor = Color.White;
             dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dataGridView1.Columns.AddRange(new DataGridViewColumn[] { Column1, Column2, Column3 });
-            dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle1.BackColor = Color.MidnightBlue;
-            dataGridViewCellStyle1.Font = new Font("Segoe UI", 12F);
-            dataGridViewCellStyle1.ForeColor = SystemColors.ButtonHighlight;
-            dataGridViewCellStyle1.SelectionBackColor = Color.SteelBlue;
-            dataGridViewCellStyle1.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle1.WrapMode = DataGridViewTriState.False;
-            dataGridView1.DefaultCellStyle = dataGridViewCellStyle1;
+            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle2.BackColor = Color.MidnightBlue;
+            dataGridViewCellStyle2.Font = new Font("Segoe UI", 12F);
+            dataGridViewCellStyle2.ForeColor = SystemColors.ButtonHighlight;
+            dataGridViewCellStyle2.SelectionBackColor = Color.SteelBlue;
+            dataGridViewCellStyle2.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.False;
+            dataGridView1.DefaultCellStyle = dataGridViewCellStyle2;
             dataGridView1.EnableHeadersVisualStyles = false;
             dataGridView1.Location = new Point(13, 54);
             dataGridView1.Name = "dataGridView1";
@@ -287,6 +301,17 @@
             buttonfaturagoruntule.UseVisualStyleBackColor = false;
             buttonfaturagoruntule.Click += buttonfaturagoruntule_Click;
             // 
+            // label1
+            // 
+            label1.AutoSize = true;
+            label1.Font = new Font("Segoe UI Semibold", 16F, FontStyle.Bold);
+            label1.ForeColor = Color.MidnightBlue;
+            label1.Location = new Point(15, 9);
+            label1.Name = "label1";
+            label1.Size = new Size(198, 37);
+            label1.TabIndex = 3;
+            label1.Text = "Kargo Durumu";
+            // 
             // KARGO_TAKİP
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
@@ -305,6 +330,7 @@
             panel1.PerformLayout();
             panel2.ResumeLayout(false);
             panel2.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             panel3.ResumeLayout(false);
             panel3.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridView1).EndInit();
@@ -335,5 +361,7 @@
         private Button buttonkargosorgula;
         private Button buttonanasayfadon;
         private Button buttonfaturagoruntule;
+        private PictureBox pictureBox1;
+        private Label label1;
     }
 }

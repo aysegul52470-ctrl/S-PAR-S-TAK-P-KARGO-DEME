@@ -9,12 +9,12 @@ using System.Linq;
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Windows.Forms;
-//using static SİPARİS_TAKİP_KARGO_ÖDEME.KrediKartiOdeme;
+//using static SIPARIS_TAKIP_KARGO_ODEME.KrediKartiOdeme;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 
   using Microsoft.Data.SqlClient;
 
-namespace SİPARİS_TAKİP_KARGO_ÖDEME
+namespace SIPARIS_TAKIP_KARGO_ODEME
 {
     public partial class ODEME : Form
     {
@@ -89,7 +89,7 @@ namespace SİPARİS_TAKİP_KARGO_ÖDEME
                 MessageBox.Show("Sepetiniz boş! Lütfen önce ürün ekleyiniz.");
                 return;
             }
-            // Müşteri bilgileri kontrolü
+           
 
             if (textBoxisimsoyisim.Text == "" ||
                 textBoxtelefon.Text == "" ||
@@ -99,7 +99,7 @@ namespace SİPARİS_TAKİP_KARGO_ÖDEME
                 return;
             }
 
-            // Telefon kontrolü
+            
 
             if (!Regex.IsMatch(textBoxtelefon.Text, @"^\d{11}$"))
             {
@@ -107,7 +107,7 @@ namespace SİPARİS_TAKİP_KARGO_ÖDEME
                 return;
             }
 
-            // Ödeme ve kargo seçimi
+            
 
             if (comboBoxodemeyontemi.SelectedIndex == -1 ||
                 comboBoxkargofirma.SelectedIndex == -1)
@@ -120,7 +120,7 @@ namespace SİPARİS_TAKİP_KARGO_ÖDEME
 
 
 
-            // Ödeme nesnesi
+            
 
             OdemeYontemi odeme;
 
@@ -143,7 +143,7 @@ namespace SİPARİS_TAKİP_KARGO_ÖDEME
                 odeme = new KapidaOdeme();
             }
 
-            // Kargo nesnesi
+            
             GonderiSureci kargo;
 
             if (comboBoxkargofirma.Text == "Aras Kargo")
@@ -154,8 +154,7 @@ namespace SİPARİS_TAKİP_KARGO_ÖDEME
             {
                 kargo = new DHLKargo();
             }
-            // Fiyat hesaplama
-            // Fiyat hesaplama
+            
 
             decimal urunFiyati = 0;
 
@@ -167,7 +166,7 @@ namespace SİPARİS_TAKİP_KARGO_ÖDEME
             decimal kargoUcreti = kargo.Ucret;
 
             decimal toplamTutar = urunFiyati + kargoUcreti;
-            // Mesajlar
+           
 
             string odemeMesaji = odeme.OdemeYap(toplamTutar);
 
@@ -178,7 +177,7 @@ namespace SİPARİS_TAKİP_KARGO_ÖDEME
                 using (SqlConnection baglanti = new SqlConnection(baglantiAdresi))
                 {
                     baglanti.Open();
-                    // Sipariş öncesi stok kontrolü
+                    
                     foreach (SepetItem item in SepetYonetimi.Sepet)
                     {
                         if (item == null || item.Urun == null)
@@ -250,14 +249,14 @@ namespace SİPARİS_TAKİP_KARGO_ÖDEME
                         komut.ExecuteNonQuery();
                     }
 
-                    // Takip numarasını bir kez oluştur
+                    
                     string takipNo = "TRK-" + DateTime.Now.ToString("yyyyMMddHHmmss");
                     FATURA.TakipNo = takipNo;
                     FATURA.KargoFirmasi = comboBoxkargofirma.Text;
 
                     foreach (var urun in SepetYonetimi.Sepet)
                     {
-                        // Sipariş detaylarını kaydet
+                        
                         string detaySorgu = @"INSERT INTO SiparisDetaylari
 (SiparisNo, UrunNo, UrunAdi, BirimFiyat, Adet, Toplam)
 VALUES
@@ -275,7 +274,7 @@ VALUES
                             detayKomut.ExecuteNonQuery();
                         }
 
-                        // Ürün stok durumunu güncelle
+                        
                         string stokGuncelleSorgu = @"
 UPDATE Urunler
 SET StokDurumu = CASE
@@ -309,7 +308,7 @@ WHERE UrunNo = @UrunNo";
                         }
                     }
 
-                    // KargoTakip kaydını bir kez oluştur
+                    
                     string kargoSorgu = @"INSERT INTO KargoTakip
 (SiparisNo, TakipNo, KargoFirmasi, KargoDurumu, TahminiTeslimat)
 VALUES

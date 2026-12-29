@@ -7,7 +7,7 @@ using System.Reflection.Emit;
 using System.Text;
 using System.Windows.Forms;
 
-namespace SİPARİS_TAKİP_KARGO_ÖDEME
+namespace SIPARIS_TAKIP_KARGO_ODEME
 {
     public partial class FATURA : Form
     {
@@ -28,19 +28,19 @@ namespace SİPARİS_TAKİP_KARGO_ÖDEME
         private void FATURA_Load(object sender, EventArgs e)
         {
 
-            // 1. Fatura No ve Tarih
+            
             if (string.IsNullOrEmpty(FaturaNo))
             {
                 FaturaNo = "FTR-" + new Random().Next(100000, 999999);
             }
             labelfaturanogir.Text = FaturaNo;
-            // 2. Müşteri Bilgileri (ODEME.cs'den gelen)
+            
             labelisimsoyisimgir.Text = ODEME.MusteriAd;
             labeltelefongir.Text = ODEME.MusteriTel;
             labeltarihgir.Text = DateTime.Now.ToString("dd.MM.yyyy HH:mm");
             labeladresgir.Text = ODEME.MusteriAdres;
 
-            // 3. Sepetteki Ürünleri Tabloya (dataGridView1) Doldur
+            
             dataGridView1.Rows.Clear();
             decimal araToplam = 0;
 
@@ -59,7 +59,7 @@ namespace SİPARİS_TAKİP_KARGO_ÖDEME
                 araToplam += item.ToplamTutar;
             }
 
-            // 4. Fatura Tutarları
+            
             decimal kargoUcreti = ODEME.SecilenKargoUcreti;
             decimal genelToplam = araToplam + kargoUcreti;
 
@@ -68,7 +68,7 @@ namespace SİPARİS_TAKİP_KARGO_ÖDEME
             labelgeneltoplamgir.Text = genelToplam.ToString("N2") + " TL";
         }
 
-        // Kargo Takip Sayfasına Geçiş Yap Butonu (Tekil metot)
+       
         private void buttonkargo_Click(object sender, EventArgs e)
         {
             KARGO_TAKİP frm = new KARGO_TAKİP();
